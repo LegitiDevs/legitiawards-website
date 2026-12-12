@@ -1,0 +1,28 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://legitiawards.legiti.dev/nominees_schema.json",
+    "title": "Community LegitiAwards Nominees Schema",
+    "description": "A schema for compiling the nominees of a Community LegitiAwards event.",
+    "type": "object",
+    "properties": {
+        "format_version": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+        },
+        "id": {
+            "type": "string",
+            "description": "ID of this result."
+        },
+        "category": {
+            "type": "object",
+            "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+            },
+            "description": "List of all nominees."
+        }
+    },
+    "required": ["format_version", "id", "category"]
+}
