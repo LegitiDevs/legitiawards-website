@@ -34,6 +34,7 @@
   }}
   padding={{ left: 0, bottom: 16 }}
   height={500}
+  onTooltipClick={async (event, { data }) => {await navigator.clipboard.writeText(data.id)}}
 />
 {/snippet}
 
