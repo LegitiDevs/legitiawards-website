@@ -1,7 +1,6 @@
 <script lang="ts">
     import { CURRENT_EVENT, LEGITIMOOSE_API, PLAYERDB_MC } from "#lib/constants.ts";
-	import LegitiAwardsButton from "#lib/components/LegitiAwardsButton.svelte";
-	import type { Votes } from "#lib/schemas/voting.ts";
+	import type { NominationVotes } from "#lib/schemas/voting.ts";
 	import { onMount } from "svelte";
 	import SearchInput from "./SearchInput.svelte";
 	import PickedNomineeVisual from "./PickedNomineeVisual.svelte";
@@ -21,7 +20,7 @@
     }
  
     type Categories = {
-        order: (keyof Votes['categories'])[];
+        order: (keyof NominationVotes['categories'])[];
         categories: { [k: string]: CategoryMetadata };
     }
  
@@ -122,7 +121,7 @@
         }
     )
 
-    let nominationVotes: Partial<{[k in keyof Votes['categories']]: any}> = $state({});
+    let nominationVotes: Partial<{[k in keyof NominationVotes['categories']]: any}> = $state({});
 
     function setNomination(nominationInfo: any) {
         nominationVotes[currentName] = nominationInfo;
@@ -194,7 +193,6 @@
     }
 </script>
  
-<LegitiAwardsButton />
 <div class="main-section">
 {#if pageState == "loading"}
     <span>...</span>

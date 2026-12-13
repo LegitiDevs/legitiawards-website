@@ -1,5 +1,5 @@
 import { LEGITIMOOSE_API, PLAYERDB_MC } from "#lib/constants.ts";
-import type { Votes } from "#lib/schemas/voting.ts";
+import type { NominationVotes } from "#lib/schemas/voting.ts";
 import { adminStore } from "#lib/stores/session.ts";
 
 export async function fetchInitialData() {
@@ -31,8 +31,8 @@ export async function deleteNomination(nominationId: string) {
 export type VoteCount = { id: string; votes: number };
 
 export function countCategoryValues(
-  items: Votes[],
-  field: keyof Votes['categories']
+  items: NominationVotes[],
+  field: keyof NominationVotes['categories']
 ): VoteCount[] {
   const counts = new Map<string, number>();
 

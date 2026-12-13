@@ -9,7 +9,7 @@
 	import NominationSubmissionTab from "./NominationSubmissionTab.svelte";
 	import Tab from "./Tab.svelte";
 	import { BarChart } from "layerchart";
-	import type { Votes } from "#lib/schemas/voting.ts";
+	import type { NominationVotes } from "#lib/schemas/voting.ts";
 	import NominationsFrequencyTab from "./NominationsFrequencyTab.svelte";
 
   // lmfao this code is so horrible
@@ -55,7 +55,7 @@
     {#if categories}
     <TabContainer>
       {#each Object.keys(categories.categories) as category (category)}
-        {let data = $derived(countCategoryValues(nominations as Votes[], category as keyof Votes['categories']))}
+        {let data = $derived(countCategoryValues(nominations as NominationVotes[], category as keyof NominationVotes['categories']))}
         <NominationsFrequencyTab category={category} data={data} />
       {/each}
     </TabContainer>

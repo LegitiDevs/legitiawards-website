@@ -1,9 +1,7 @@
 <script>
-  import LegitiAwardsButton from '#lib/components/LegitiAwardsButton.svelte';
   import { page } from '$app/state';
 </script>
 
-<LegitiAwardsButton />
 <div class="main-section">
   {#if [403, 409].includes(page.status)}
     <h1>{page.status == 403 ? "Nominations are closed" : "Thank you for nominating!"}</h1>

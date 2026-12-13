@@ -1,6 +1,5 @@
 <script>
 	import GoldLine from "#lib/components/GoldLine.svelte";
-	import LegitiDevsButton from "#lib/components/LegitiDevsButton.svelte";
 	import HeroSection from "./main/HeroSection.svelte";
 	import NominateButton from "./main/NominateButton.svelte";
 	import PastWinnersSection from "./main/PastWinnersSection.svelte";
@@ -11,7 +10,6 @@
 	<link rel="preload" href="/assets/img/rendered_reef.png" as="image" />
 </svelte:head>
 
-<LegitiDevsButton />
 <HeroSection />
 <GoldLine />
 <div class="bottom-section">

@@ -1,0 +1,56 @@
+import { ADMIN_PASSWORD } from "$app/env/private";
+import { error } from "@sveltejs/kit";
+import { withSchema } from "#lib/utils/api.ts";
+import { getFlag } from "#lib/utils/admin.ts";
+import crypto from "node:crypto";
+import { votesCollection } from "#lib/db.ts";
+import { VotingVotesSchema } from "#lib/schemas/voting.ts";
+
+
+/** Submits voting */
+export const POST = withSchema(
+    { body: VotingVotesSchema },
+    async ({ request, body, cookies }) => {
+
+        // -- Authorization
+
+        if (!(await getFlag("VOTING_OPEN"))) {
+            return error(403, "Voting is closed.")
+        }
+
+        const hasSubmitted = cookies.get("voting.hasSubmitted") === "true";
+        const hashed_ip = crypto.hash("sha256", request.headers.get("x-forwarded-for")! ?? "dev", 'hex');
+
+        // Check if they alr submitted by checking cookies or seeing if their ip is in the DB.
+
+        if (hasSubmitted) { 
+            return error(409, "Already submitted") 
+        }
+
+        cookies.set("voting.hasSubmitted", "true")
+
+        if ((await votesCollection.findOne({ hashed_ip })) != null) {
+            return error(409, "Already submitted");
+        }
+
+        // -- Submitting nominees
+
+        const insertResult = await votesCollection.insertOne({
+            ...body,
+            hashed_ip,
+            submitted_at: new Date()
+        })
+
+        const submittedNominees = await votesCollection.findOne(
+            { _id: insertResult.insertedId },
+            { projection: { _id: 0, hashed_ip: 0 } },
+        );
+
+        return Response.json(submittedNominees);
+    }
+)
+
+/** ADMIN: Gets nomination submissions */
+export const GET = withSchema({ password: ADMIN_PASSWORD }, async () => {
+	return Response.json(await votesCollection.find({}).toArray())
+});

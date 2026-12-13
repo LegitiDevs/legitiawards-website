@@ -4,6 +4,7 @@
 	import Footer from '#lib/components/Footer.svelte';
 	import '#lib/global.css';
 	import "layerchart/core.css";
+	import NavBar from '#lib/components/NavBar.svelte';
 
 	let { children } = $props();
 
@@ -27,6 +28,8 @@
 	<meta property="og:url" content="{page.url.origin}" />
 	<meta property="og:image" content="/assets/img/press_kit/community_legitiawards_banner.png" />
 </svelte:head>
+
+<NavBar />
 
 {@render children()}
 

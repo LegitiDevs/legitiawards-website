@@ -4,12 +4,12 @@ import { withSchema } from "#lib/utils/api.ts";
 import { getFlag } from "#lib/utils/admin.ts";
 import crypto from "node:crypto";
 import { nominationsCollection } from "#lib/db.ts";
-import { VotesSchema } from "#lib/schemas/voting.ts";
+import { NominationsVotesSchema } from "#lib/schemas/voting.ts";
 
 
 /** Submits nominations */
 export const POST = withSchema(
-    { body: VotesSchema },
+    { body: NominationsVotesSchema },
     async ({ request, body, cookies }) => {
 
         // -- Authorization

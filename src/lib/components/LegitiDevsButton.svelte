@@ -4,37 +4,31 @@
 
 <style>
     .legitidevs-button {
-        position: fixed;
-        top: 10px;
-        right: 10px;
-        z-index: 2;
-
         view-transition-name: legitidevs-button;
 
         & img {
-            width: 50px;
-            height: auto;
-            image-rendering: pixelated;
+            width: auto;
+            height: 40px;
         }
     }
 
     :root::view-transition-old(legitidevs-button) {
-        animation: 0.5s ease both slideRight;
+        animation: 0.5s ease both slideLeft;
     }
 
     :root::view-transition-new(legitidevs-button) {
-        animation: 0.5s ease both slideRight reverse;
+        animation: 0.5s ease both slideLeft reverse;
     }
 
-    @keyframes slideRight {
+    @keyframes slideLeft {
         0% {
             translate: 0px 0px;
         }
         80% {
-            translate: 200% 0px;
+            translate: -200% 0px;
         }
         100% {
-            translate: 200% 0px;
+            translate: -200% 0px;
         }
     }
 </style>
