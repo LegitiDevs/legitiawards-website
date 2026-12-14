@@ -19,7 +19,6 @@
     </div>
     <PastWinnersSection />
 </div>
-<NominateButton />
 
 <style>
     .bottom-section {

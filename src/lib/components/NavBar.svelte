@@ -28,7 +28,7 @@
   <div class="links-container">
     <a class={{'active': page.url.pathname == "/"}} href="/">Home</a>
     <span>·</span>
-    <a class={{'active': page.url.pathname == "/vote"}} href="/vote">Vote</a>
+    <a class={{'active': page.url.pathname == "/vote/"}} href="/vote">Vote</a>
   </div>
 </nav>
 
