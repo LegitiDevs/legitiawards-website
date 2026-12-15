@@ -1,5 +1,6 @@
 <script>
 	import { onMount } from "svelte";
+	import NomineeVoteButton from "./NomineeVoteButton.svelte";
 
   let pageState = $state("loading");
   let nominees = $state();
@@ -26,6 +27,13 @@
     <span class="progress-text">0/16 categories voted</span>
   </div>
 </div>
+<div class="nominee-container">
+  <NomineeVoteButton id="no leaking" />
+  <NomineeVoteButton id="no leaking" />
+  <NomineeVoteButton id="no leaking" />
+  <NomineeVoteButton id="no leaking" />
+  <NomineeVoteButton id="no leaking" />
+</div>
 {/if}
 </div>
 
@@ -33,10 +41,11 @@
   .main-container {
     display: flex;
     flex-direction: column;
-    gap: 8em;
+    gap: 4em;
     align-items: center;
 
     padding: 8em;
+    min-height: 100vh;
 
     background-image: url('/assets/img/dark_blue_background.png');
     background-position: top;
@@ -124,5 +133,15 @@
         opacity: 0.5;
       }
     }
+  }
+
+  .nominee-container {
+    display: grid;
+    width: 100%;
+
+    grid-template-columns: repeat(auto-fit, minmax(16em, 1fr));
+    justify-items: center;
+
+    gap: 1.5em;
   }
 </style>
