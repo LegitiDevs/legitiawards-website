@@ -4,10 +4,11 @@
 
   type Props = {
     id: string,
+    selected: boolean,
     onclick?: (id: string) => any
   }
 
-  let { id, onclick }: Props = $props();
+  let { id, selected, onclick }: Props = $props();
 
   type NomineeLookup = {
     [nominee: string]: {
@@ -26,10 +27,10 @@
   })
 </script>
 
-<button>
+<button onclick={() => onclick?.(id)} class={{'selected': selected}}>
   <div class="img-container" style={`background-image: url('/assets/events/${CURRENT_EVENT}/nominees/${id}.png');`}>
     <span class="title">{title}</span>
-    {#if subtitle != null}<span class="owner">by {subtitle}</span>{/if}
+    {#if subtitle != null}<span class="subtitle">{subtitle}</span>{/if}
   </div>
   <span class="vote-text">Vote</span>
 </button>
@@ -46,6 +47,12 @@
     border-bottom: 4px solid #00484D;
 
     padding: 0;
+
+    &.selected {
+      background-image: linear-gradient(to bottom, var(--accent-yellow-3), var(--accent-yellow-1));
+      border-top: 4px solid var(--accent-yellow-1);
+      border-bottom: 4px solid var(--accent-yellow-3);
+    }
 
     .img-container {
       display: flex;
@@ -85,7 +92,7 @@
         font-weight: bold;
       }
 
-      .owner {
+      .subtitle {
         color: rgba(255, 255, 255, 0.5);
         font-size: 1.5em;
         font-style: italic;
@@ -140,13 +147,13 @@
 
   @keyframes scalePulse {
     0% {
-      outline: 2px solid #01BDB3;
+      outline: 2px solid var(--pulse-color, #01BDB3);
       scale: 1;
       opacity: 0.5;
       filter: blur(5px);
     }
     100% {
-      outline: 10px solid #01BDB3;
+      outline: 10px solid var(--pulse-color, #01BDB3);
       scale: 1.2;
       opacity: 0;
       filter: blur(20px);
