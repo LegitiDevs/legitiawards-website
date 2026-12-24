@@ -29,6 +29,8 @@
     <a class={{'active': page.url.pathname == "/"}} href="/">Home</a>
     <span>·</span>
     <a class={{'active': page.url.pathname == "/vote/"}} href="/vote">Vote</a>
+    <span>·</span>
+    <a class={{'active': page.url.pathname == "/info/"}} href="/info">Info</a>
   </div>
 </nav>
 
