@@ -76,7 +76,7 @@
 
         width: 100%;
         height: 100%;
-        background-image: linear-gradient(to top right, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
+        background-image: linear-gradient(20deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 40%);
       }
 
       line-height: normal;

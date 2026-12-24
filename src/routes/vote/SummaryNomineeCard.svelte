@@ -91,5 +91,11 @@
         font-style: italic;
       }
     }
+
+    @media (max-width: 48rem) {
+      flex-direction: column;
+      h1 { font-size: 2em; }
+      h1, .nominee-container { text-align: center; }
+    }
   }
 </style>

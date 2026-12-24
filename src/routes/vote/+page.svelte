@@ -211,6 +211,7 @@
     align-items: center;
 
     padding: 8em;
+    @media (max-width: 48rem) { padding: 1em; padding-block: 8em; }
     min-height: 100vh;
 
     background-image: url('/assets/img/dark_blue_background.png');
@@ -249,6 +250,11 @@
 
     span {
       font-size: 1.5em;
+    }
+
+    @media (max-width: 48rem) { 
+      h1 { font-size: 2em; }
+      span { font-size: 1.25em; max-width: 80%; }
     }
   }
 
@@ -293,6 +299,23 @@
 
       span {
         opacity: 0.5;
+      }
+    }
+
+    @media (max-width: 48rem) {
+      flex-direction: column;
+      gap: 2em;
+
+      .category-info-container {
+        max-width: 100%;
+        text-align: center;
+        h1 { font-size: 3em; }
+        span { max-width: 100% }
+      }
+
+      .progress-container {
+        max-width: 100%;
+        text-align: center;
       }
     }
   }
